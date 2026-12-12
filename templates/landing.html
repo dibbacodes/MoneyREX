@@ -81,6 +81,23 @@
     </div>
 </section>
 
+<section class="how-it-works-section">
+    <div class="how-it-works-inner">
+        <h2 class="how-it-works-title">See Spendly in action</h2>
+        <p class="how-it-works-body">Watch a quick walkthrough to see how Spendly makes expense tracking effortless.</p>
+        <button id="openVideoModal" class="btn-primary">See how it works</button>
+    </div>
+</section>
+
+<div id="videoModal" class="video-modal-overlay">
+    <div class="video-modal">
+        <button id="closeVideoModal" class="video-modal-close">×</button>
+        <div class="video-modal-content">
+            <iframe id="videoFrame" width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
 <section class="cta-section">
     <div class="cta-inner">
         <h2 class="cta-title">Ready to take control?</h2>
@@ -88,5 +105,151 @@
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
     </div>
 </section>
+
+<style>
+    .how-it-works-section {
+        padding: 4rem 2rem;
+        background: var(--paper-warm);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        text-align: center;
+    }
+
+    .how-it-works-inner {
+        max-width: var(--max-width);
+        margin: 0 auto;
+    }
+
+    .how-it-works-title {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        color: var(--ink);
+        margin-bottom: 0.75rem;
+    }
+
+    .how-it-works-body {
+        font-size: 1rem;
+        color: var(--ink-muted);
+        margin-bottom: 2rem;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .video-modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+    }
+
+    .video-modal-overlay.active {
+        display: flex;
+    }
+
+    .video-modal {
+        background: var(--paper);
+        border-radius: var(--radius-lg);
+        width: 100%;
+        max-width: 900px;
+        aspect-ratio: 16 / 9;
+        position: relative;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .video-modal-close {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        background: none;
+        border: none;
+        color: var(--paper);
+        font-size: 2.5rem;
+        cursor: pointer;
+        padding: 0;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        transition: color 0.2s;
+    }
+
+    .video-modal-close:hover {
+        color: var(--accent);
+    }
+
+    .video-modal-content {
+        width: 100%;
+        height: 100%;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+        .video-modal {
+            aspect-ratio: 16 / 9;
+        }
+
+        .video-modal-close {
+            top: -35px;
+            font-size: 2rem;
+        }
+
+        .how-it-works-title {
+            font-size: 1.5rem;
+        }
+
+        .how-it-works-body {
+            font-size: 0.95rem;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .how-it-works-section {
+            padding: 3rem 1rem;
+        }
+
+        .how-it-works-title {
+            font-size: 1.3rem;
+        }
+
+        .video-modal-close {
+            top: -30px;
+            font-size: 1.75rem;
+        }
+    }
+</style>
+
+<script>
+    const openVideoModalBtn = document.getElementById('openVideoModal');
+    const closeVideoModalBtn = document.getElementById('closeVideoModal');
+    const videoModalOverlay = document.getElementById('videoModal');
+    const videoFrame = document.getElementById('videoFrame');
+
+    openVideoModalBtn.addEventListener('click', function() {
+        videoModalOverlay.classList.add('active');
+    });
+
+    closeVideoModalBtn.addEventListener('click', function() {
+        videoModalOverlay.classList.remove('active');
+        videoFrame.src = videoFrame.src;
+    });
+
+    videoModalOverlay.addEventListener('click', function(e) {
+        if (e.target === videoModalOverlay) {
+            videoModalOverlay.classList.remove('active');
+            videoFrame.src = videoFrame.src;
+        }
+    });
+</script>
 
 {% endblock %}
